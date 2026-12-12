@@ -1,0 +1,32 @@
+:root {
+  --bg-primary: #0a0e17;
+  --bg-secondary: #131c2e;
+  --bg-card: #131c2e;
+  --border: #22314e;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', sans-serif; line-height: 1.5; }
+.mono { font-family: var(--font-mono); }
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+.badge-observation { background: rgba(52, 211, 153, 0.2); color: var(--success); }
+.badge-inference { background: rgba(251, 191, 36, 0.2); color: var(--warning); }
+.badge-unresolved { background: rgba(248, 113, 113, 0.2); color: var(--danger); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; background: var(--accent); color: #fff; }
+.btn:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-primary); }
+.input { width: 100%; padding: 0.5rem 0.75rem; background: #0a0e17; border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary); outline: none; }
+.nav { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.split-view { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.evidence-line { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.15rem 0.5rem; border-left: 2px solid transparent; }
+.evidence-line.highlighted { background: rgba(129, 140, 248, 0.15); border-left-color: var(--accent); }

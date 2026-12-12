@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: runbook-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: runbook
+      POSTGRES_PASSWORD: runbook_secret
+      POSTGRES_DB: runbook_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - runbook_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runbook -d runbook_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: runbook-replay-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://runbook:runbook_secret@postgres:5432/runbook_db
+      SESSION_SECRET: runbook_replay_dev_session_secret_32_characters_minimum
+      OWNER_EMAIL: operator@infra.local
+      OWNER_PASSWORD: runbook_replay_owner_password
+      MODEL_ADAPTER: fixture
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  runbook_pgdata:
