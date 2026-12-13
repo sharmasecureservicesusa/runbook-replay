@@ -21,6 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: sharmasecureservicesusa/runbook-replay:latest
     container_name: runbook-replay-app
     restart: unless-stopped
     ports:

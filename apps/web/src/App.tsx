@@ -1,12 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Terminal, ShieldAlert, Sparkles, Check, X, FileText, Clock } from "lucide-react";
+import { Terminal, Sparkles, Check, X } from "lucide-react";
 
 export function App() {
   const [activeIncidentId, setActiveIncidentId] = useState<string | null>(null);
   const [evidenceText, setEvidenceText] = useState<string>("");
   const [evidenceLabel, setEvidenceLabel] = useState<string>("");
-  const [evidenceType, setEvidenceType] = useState<string>("chat");
+  const [evidenceType] = useState<string>("chat");
   const [highlightedRange, setHighlightedRange] = useState<{ start: number; end: number } | null>(null);
 
   const queryClient = useQueryClient();
